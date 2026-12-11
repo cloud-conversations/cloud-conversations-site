@@ -5,40 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cloud Conversations</title>
 <meta name="description" content="Describe an experiment. Get a running environment on a research testbed. Coming in 2027.">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="/icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap">
+<link rel="stylesheet" href="/site.css">
 <style>
-:root {
-  --navy: #16294a;
-  --blue: #2b5f9e;
-  --tint: #e8f1fa;
-  --text: #3d5170;
-  --muted: #5b6b80;
-  --line: #d5dde6;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--navy);
-}
-
-a { color: var(--blue); }
-
-h1, h2, .brand { font-family: Poppins, system-ui, sans-serif; font-weight: 500; }
-
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 24px;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand { display: flex; align-items: center; gap: 10px; color: var(--navy); text-decoration: none; letter-spacing: 2px; font-size: 15px; }
-
 .hero { background: var(--tint); text-align: center; padding: 56px 24px 44px; }
 
 .badge {
@@ -58,20 +28,6 @@ h1, h2, .brand { font-family: Poppins, system-ui, sans-serif; font-weight: 500; 
 .lead { color: var(--text); max-width: 560px; margin: 0 auto 26px; }
 
 .note { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
-
-.button {
-  display: inline-block;
-  white-space: nowrap;
-  padding: 9px 18px;
-  border: 1px solid var(--navy);
-  border-radius: 8px;
-  background: var(--navy);
-  color: #fff;
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.button.secondary { background: #fff; color: var(--navy); border-color: #9fb6d3; font-size: 14px; padding: 7px 14px; }
 
 .steps {
   display: grid;
@@ -101,34 +57,18 @@ h1, h2, .brand { font-family: Poppins, system-ui, sans-serif; font-weight: 500; 
 
 .step p { font-size: 14px; color: var(--text); margin: 0; }
 
-.info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  max-width: 712px;
-  margin: 20px auto 36px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #f7fafd;
-  font-size: 14px;
-  color: var(--text);
-}
-
-.info p { margin: 0; }
-
-footer { border-top: 1px solid var(--line); padding: 14px 24px; font-size: 13px; color: var(--muted); }
-
 @media (max-width: 760px) {
   .hero h1 { font-size: 28px; }
-  .info { flex-direction: column; align-items: flex-start; margin: 20px 24px 36px; }
 }
 </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><img src="icon.png" alt="" width="30" height="30">CLOUD CONVERSATIONS</a>
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">CLOUD CONVERSATIONS</a>
+  <nav>
+    <a href="/" aria-current=page>Hosted agent</a>
+    <a href="/skills/">Skills</a>
+  </nav>
 </header>
 
 <main>
@@ -160,7 +100,7 @@ footer { border-top: 1px solid var(--line); padding: 14px 24px; font-size: 13px;
 
   <section class="info">
     <p>The hosted agent is coming soon, with limited functionality at first. If you have your own coding agent, such as Claude Code or Codex, start today with our skills.</p>
-    <a class="button secondary" href="https://skills.cloudconversations.org">Get the skills</a>
+    <a class="button secondary" href="/skills/">Get the skills</a>
   </section>
 </main>
 

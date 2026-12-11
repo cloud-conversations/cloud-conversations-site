@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills · Cloud Conversations</title>
+<meta name="description" content="Plugins for AI agents that build and verify experiment environments on research testbeds, starting with Chameleon.">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+main section { max-width: 760px; margin: 0 auto; padding: 24px; }
+
+.hero { max-width: none; background: var(--tint); text-align: center; padding: 48px 24px 40px; }
+
+.hero h1 { font-size: 34px; line-height: 1.25; margin: 0 0 12px; }
+
+.lead { color: var(--text); max-width: 520px; margin: 0 auto 28px; }
+
+.install { max-width: 660px; margin: 0 auto; text-align: left; }
+
+.tabs { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+
+.tabs button {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tabs button[aria-selected=true] { background: var(--navy); color: #fff; }
+
+.update { margin-top: 14px; }
+
+.update summary { cursor: pointer; font-size: 14px; color: var(--navy); }
+
+.update summary span { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+
+.update .note { margin: 6px 0 10px; }
+
+.update .panel .note { margin-top: 8px; }
+
+pre {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--tint);
+  line-height: 1.8;
+  overflow-x: auto;
+}
+
+.tabs .copy {
+  margin-left: auto;
+  font-size: 13px;
+  padding: 4px 12px;
+  border: 1px solid #9fb6d3;
+  background: #fff;
+  color: var(--navy);
+}
+
+.note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+h2 { font-size: 20px; margin: 16px 0 12px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--text); font-size: 14px; }
+
+.card h3 { font-size: 15px; color: var(--navy); margin: 0 0 4px; }
+
+.card h3 span { font-family: system-ui, sans-serif; font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 6px; }
+
+.card p { margin: 8px 0 0; }
+
+.card p code { background: var(--tint); color: var(--navy); padding: 1px 6px; border-radius: 4px; margin-right: 4px; }
+
+.prompt { margin: 0 0 8px; }
+
+.info:has(+ .info) { margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">CLOUD CONVERSATIONS</a>
+  <nav>
+    <a href="/">Hosted agent</a>
+    <a href="/skills/" aria-current=page>Skills</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Agent skills for research testbeds</h1>
+    <p class="lead">Plugins for AI agents that build and verify experiment environments on research testbeds, starting with <a href="https://www.chameleoncloud.org">Chameleon</a>.</p>
+
+    <div class="install">
+      <div class="block">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
+        <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
+        <button role="tab" aria-selected="false" data-tab="other">Other agents</button>
+        <button class="copy">Copy</button>
+      </div>
+      <div class="panel" data-panel="claude">
+        <pre><code>/plugin marketplace add cloud-conversations/testbed-skills
+/plugin install chameleon@testbed-skills
+/plugin install experiment-validator@testbed-skills</code></pre>
+      </div>
+      <div class="panel" data-panel="codex" hidden>
+        <pre><code>codex plugin marketplace add cloud-conversations/testbed-skills</code></pre>
+        <p class="note">Then install <code>chameleon</code> and <code>experiment-validator</code> from <code>/plugins</code>.</p>
+      </div>
+      <div class="panel" data-panel="other" hidden>
+        <p class="note">Copy the folders in <code>plugins/chameleon/skills/</code> and <code>plugins/experiment-validator/skills/</code> from <a href="https://github.com/cloud-conversations/testbed-skills">the repository</a> into your agent's skills folder.</p>
+      </div>
+      </div>
+      <p class="note">Needs <a href="https://docs.astral.sh/uv/">uv</a> and a Chameleon login set up with <a href="https://chameleoncloud.readthedocs.io/en/latest/technical/cli/ccauth.html">ccauth</a>.</p>
+      <details class="update">
+        <summary>Already installed? <span>Update to the latest version</span></summary>
+        <p class="note">The skills get fixes and new features over time. Update now and then.</p>
+        <div class="block">
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-tab="claude">Claude Code</button>
+            <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
+            <button role="tab" aria-selected="false" data-tab="other">Other agents</button>
+            <button class="copy">Copy</button>
+          </div>
+          <div class="panel" data-panel="claude">
+            <pre><code>claude plugin marketplace update testbed-skills
+claude plugin update chameleon@testbed-skills
+claude plugin update experiment-validator@testbed-skills</code></pre>
+            <p class="note">Then restart Claude Code.</p>
+          </div>
+          <div class="panel" data-panel="codex" hidden>
+            <pre><code>codex plugin marketplace upgrade testbed-skills</code></pre>
+            <p class="note">Then restart Codex.</p>
+          </div>
+          <div class="panel" data-panel="other" hidden>
+            <p class="note">Copy the skill folders from <a href="https://github.com/cloud-conversations/testbed-skills">the repository</a> again, replacing the old ones.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>chameleon plugin <span>2 skills</span></h3>
+        <p><code>hardware</code> Finds node types with the GPUs, CPUs, and memory you need, checks availability, and proposes a site and lease times.</p>
+        <p><code>environment</code> Reserves the hardware, boots an image, and installs your software, from a description or a <a href="https://trovi.chameleoncloud.org/">Trovi</a> artifact.</p>
+      </div>
+      <div class="card">
+        <h3>experiment-validator plugin <span>1 skill</span></h3>
+        <p><code>experiment-validator</code> Checks that a built environment is correct, on any Linux host. Runs the <a href="https://github.com/cloud-conversations/experiment-validator">experiment-validator</a> tool.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Examples to ask your agent</h2>
+    <p class="card prompt">Set up a 4-node MPI cluster on identical bare metal nodes at one site, and run a standard MPI latency benchmark across them.</p>
+    <p class="card prompt">Benchmark my linked attention kernel against PyTorch's built-in attention on every GPU generation available on Chameleon.</p>
+  </section>
+
+  <section class="info">
+    <p>Questions, bugs, or a skill to contribute? Open an issue or a pull request on GitHub.</p>
+    <a class="button" href="https://github.com/cloud-conversations/testbed-skills"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Contribute on GitHub</a>
+  </section>
+
+  <section class="info">
+    <p>Don't have your own agent? Keep an eye on our hosted agent.</p>
+    <a class="button secondary" href="/">See the hosted agent</a>
+  </section>
+</main>
+
+<footer>Cloud Conversations · University of Chicago</footer>
+
+<script>
+const visiblePre = block => [...block.querySelectorAll('pre')].find(pre => !pre.closest('[hidden]'));
+document.querySelectorAll('[role=tab]').forEach(tab => tab.addEventListener('click', () => {
+  const block = tab.closest('.block');
+  block.querySelectorAll('[role=tab]').forEach(t => t.setAttribute('aria-selected', t === tab));
+  block.querySelectorAll('.panel').forEach(p => p.hidden = p.dataset.panel !== tab.dataset.tab);
+  block.querySelector('.copy').hidden = !visiblePre(block);
+}));
+document.querySelectorAll('.copy').forEach(copy => copy.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(visiblePre(copy.closest('.block')).textContent);
+  copy.textContent = 'Copied';
+  setTimeout(() => copy.textContent = 'Copy', 1500);
+}));
+</script>
+</body>
+</html>
